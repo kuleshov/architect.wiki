@@ -5,7 +5,7 @@ Architect takes as input:
 * A mapping of read clouds to contigs in `bam` format.
 * Optionally, an alignment of paired-end reads to the contigs.
 
-## Usage
+## Scaffolding Usage
 
 Architect is run as follows.
 
@@ -56,3 +56,41 @@ A `containment` file encodes container hits in the genome. The `edges` file enco
 The input files are generated from `bam` alignments using scripts in the `/bam` folder.
 
 The user may tune Architect via various parameters described above. At the moment, we have set their defaults to values that were found to work well with Illumina TruSeq Synthetic Long Read datasets.
+
+## Inspecting the assembly graph
+
+If an assembly does not achieve the desired level of quality, it may be useful to inspect the scaffold graph and try to see what goes wrong. Architect has a simple viewer module for doing that.
+
+```
+usage: architect.py view [-h] --fasta FASTA --edges EDGES --containment
+                         CONTAINMENT [--edge EDGE] [--vertex VERTEX]
+                         [--check-correctness] [--dot DOT] [--gfa GFA]
+                         [--log LOG]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --fasta FASTA         Input scaffolds/contigs
+  --edges EDGES         Known paired-end or read cloud connections
+  --containment CONTAINMENT
+                        Container hits and various meta-data
+  --edge EDGE           View neighborhood around particular edge id
+  --vertex VERTEX       View neighborhood around particular vertex id
+  --check-correctness   Check if edges are correct using true intervals
+  --dot DOT             Dotfile for visualization in Abyss Explorer
+  --gfa GFA             GFA file for visualization in Bandage
+  --log LOG             Save stdout to log file
+```
+
+The input parameters `fasta`, `edges`, and `containment` are same as in the scaffolding module.
+
+Now, we can also ask Architect to print information about a given vertex or edge (and their neighborhood). For that, we use the `--edge` and `--vertex` flags, together with the corresponding ids. In addition to neighboring vertices and adjacent edges, this will print information about incident wells, as well as the true genomic regions of the vertices (if the right information is given as input; see below).
+
+We may also print the entire assembly graph in `.gfa` or `.dot` format, that can be then fed into third-party visualization software.
+
+## Providing ground-truth alignments
+
+When analyzing the assembly of a genome with a known reference, it can be very useful to give Architect the true alignments of the input contigs to the known genome.
+
+These alignments can be obtained by aligning the input contigs/scaffolds to the known reference using a tool such as `MUMmer`. The result is a set of intervals `chr:start-end` for each contig, which indicate that a portion of the contig aligns to those intervals.
+
+When we start an assembly, we provide these true alignments in the `.containment` file in the form of `R`-type records. Architect keeps track of these intervals during the scaffolding process. If we then want to query the assembly graph using the `view` module, we will be able to see the true regions associated with each vertex. This information can be used in conjunction with the read-cloud alignment to debug the scaffolding process.
