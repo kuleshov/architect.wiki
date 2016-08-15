@@ -53,7 +53,7 @@ optional arguments:
 
 A `containment` file encodes container hits in the genome. The `edges` file encodes paired-end read information. The `fasta` file contains the pre-assembled contigs.
 
-The input files are generated from `bam` alignments using scripts in the `/bam` folder.
+The input files are generated from `bam` alignments using scripts in the `/scripts` folder.
 
 The user may tune Architect via various parameters described above. At the moment, we have set their defaults to values that were found to work well with Illumina TruSeq Synthetic Long Read datasets.
 
