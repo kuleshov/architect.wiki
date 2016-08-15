@@ -57,6 +57,24 @@ The input files are generated from `bam` alignments using scripts in the `/scrip
 
 The user may tune Architect via various parameters described above. At the moment, we have set their defaults to values that were found to work well with Illumina TruSeq Synthetic Long Read datasets.
 
+## Details of the scaffolding algorithm
+
+The scaffolding algorithms proceeds in three stages, as described in the ISMB paper.
+
+1. Graph formation
+2. Graph pruning
+3. Contraction of ambiguous paths
+
+At the graph formation stage, read cloud edges are added when they have more than `--rc-abs-thr` wells supporting them (this was fixed to 4 in the pseudocode in the ISMB paper).
+
+The graph pruning stage consists of three steps as well
+
+1. Pruning links using paired-end reads, when links have less than `--pe-abs-thr` absolute paired-end support and less than `--pe-rel-thr` relative support (the cutoffs correspond respectively to `tau1` and `tau2` in the paper)
+2. Pruning the links using both paired-ends and read clouds, when there is less than `--pe-rc-rel-thr` support (`rho1` in the paper)
+3. Pruning links using paired-end reads, when there is less than `--pe-rel-prun-thr` relative support (`rho2` in the paper) or the link is supported by less than `--rc-abs-thr` wells that are in common between its two adjacent vertices.
+
+Finally, we produce the output orderings by contracting unambiguous path in the pruned graph.
+
 ## Inspecting the assembly graph
 
 If an assembly does not achieve the desired level of quality, it may be useful to inspect the scaffold graph and try to see what goes wrong. Architect has a simple viewer module for doing that.
