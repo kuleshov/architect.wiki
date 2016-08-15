@@ -1,6 +1,7 @@
 ### Scaffolding the genome of D. melanogaster
 
-Let's now see how well Architect can assemble the genome of D. melanogaster.
+Let's try out Architect on an earlier assembly of D. melanogaster.
+
 We will take as input a set of contigs assembled from regular short reads 
 using SPAdes. In addition, we will use as input pre-computed links
 between contigs that were derived from an alignment of paired-end reads,
