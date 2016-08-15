@@ -29,10 +29,10 @@ python architect.py scaffold \
 
 This will produce two files:
 
-* `drosophila.layout`: which will contain the scaffold orderings.
+* `drosophila.ordering`: which will contain the scaffold orderings.
 * `drosophila.fasta`: scaffolds determined by the ordering; the number of N's between contigs is unreliable (may be off by +/-2kbp) and may confuse aligners
 
-The format of the layout file is:
+The format of the ordering file is:
 ```
 <ordering id>   <ctg_id1;containment_string1;orientation1>    <ctg_id2;containment_string2;orientation2>
 ```
@@ -42,10 +42,10 @@ Finally, `orientation` is either `R` or `S`, indicating whether the contig came 
 
 ### Verifying the accuracy of the method
 
-We can use the information in the `layout` file to verify our accuracy.
+We can use the information in the `ordering` file to verify our accuracy.
 This is done using an evaluation script:
 ```
-python scripts/eval-layout.py -l drosophila.layout
+python scripts/na50.py -o drosophila.ordering
 ```
 
 This will print statistics for each contig. The most important line
